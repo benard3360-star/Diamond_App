@@ -40,9 +40,12 @@
           <button type="submit" class="btn btn-primary">Predict Price</button>
         </form>
         {% if prediction %}
-        <div class="alert alert-info mt-3">
-          <strong>Predicted Price:</strong> ${{ prediction }} per carat
-        </div>
+            <div class="alert alert-success mt-3">
+                Predicted Diamond Price: ${{ prediction }}
+                {% if confidence %}
+                    &plusmn; ${{ confidence }}
+                {% endif %}
+            </div>
         {% endif %}
       </div>
     </div>

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Voice UI</h2>
+    <p class="text-muted">Upload a short audio file (WAV/MP3) with your diamond-related question. The system will transcribe and answer it using AI.</p>
+    <form method="post" enctype="multipart/form-data" id="voice-form">
+        <div class="mb-3">
+            <label for="audio_file" class="form-label">Upload your voice query:</label>
+            <input type="file" class="form-control" id="audio_file" name="audio_file" accept="audio/*" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Transcribe & Query</button>
+        <div id="loading-spinner" class="spinner-border text-primary mt-2" style="display:none;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </form>
+    {% if transcription %}
+        <hr>
+        <div class="alert alert-secondary"><strong>Transcription:</strong> {{ transcription }}</div>
+    {% endif %}
+    {% if voice_response %}
+        <div class="alert alert-info"><strong>Response:</strong> {{ voice_response }}</div>
+    {% endif %}
+</div>
+<script>
+    const form = document.getElementById('voice-form');
+    const spinner = document.getElementById('loading-spinner');
+    form.addEventListener('submit', function() {
+        spinner.style.display = 'inline-block';
+    });
+</script>
+{% endblock %} 

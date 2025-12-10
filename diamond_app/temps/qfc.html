@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKCF Qualitative Impact Study SOP</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1in;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+        
+        .page {
+            min-height: 100vh;
+            page-break-after: always;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .page:last-child {
+            page-break-after: avoid;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c5aa0;
+            font-size: 24px;
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .header h2 {
+            color: #666;
+            font-size: 18px;
+            margin: 10px 0;
+            font-weight: 400;
+        }
+        
+        .header .subtitle {
+            color: #888;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        h1 {
+            color: #2c5aa0;
+            font-size: 20px;
+            border-bottom: 2px solid #2c5aa0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #2c5aa0;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+        
+        h3 {
+            color: #444;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #2c5aa0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            background: #2c5aa0;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #2c5aa0;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .step-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #2c5aa0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #2c5aa0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 20px;
+            width: 20px;
+            height: 20px;
+            background: #2c5aa0;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #2c5aa0;
+        }
+        
+        .timeline-content {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-date {
+            color: #2c5aa0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .role-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .role-title {
+            color: #2c5aa0;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-header {
+            color: #2c5aa0;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            color: #2c5aa0;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .checklist {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+        
+        .checklist-item:hover {
+            background: white;
+        }
+        
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #2c5aa0;
+            border-radius: 3px;
+            margin-right: 12px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .flow-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+        }
+        
+        .flow-box {
+            background: white;
+            border: 2px solid #2c5aa0;
+            border-radius: 8px;
+            padding: 15px 20px;
+            text-align: center;
+            min-width: 150px;
+            position: relative;
+        }
+        
+        .flow-arrow {
+            color: #2c5aa0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .flow-down {
+            color: #2c5aa0;
+            font-size: 24px;
+            font-weight: bold;
+            transform: rotate(90deg);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #2c5aa0;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .phase-header {
+            background: linear-gradient(135deg, #2c5aa0, #1a4480);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0 10px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        @media print {
+            .page {
+                page-break-after: always;
+                padding: 0.5in;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Page 1: Cover Page & Introduction -->
+<div class="page">
+    <div class="header">
+        <h1>Standard Operating Procedures</h1>
+        <h2>Qualitative Impact Study for Kakuma Kalobeyei Challenge Fund (KKCF)</h2>
+        <div class="subtitle">Comprehensive Implementation Guide</div>
+        <div style="margin-top: 30px; font-size: 14px;">
+            <strong>Prepared by:</strong> Edwin Mugo<br>
+            <strong>Date:</strong> August 2025<br>
+            <strong>Duration:</strong> 60 Working Days (3 Months)
+        </div>
+    </div>
+
+    <h1>1. Executive Summary</h1>
+    <p>This Standard Operating Procedure (SOP) document provides comprehensive guidelines for executing the Qualitative Impact Study for the Kakuma Kalobeyei Challenge Fund. The study aims to validate intervention logic, assess beneficiary satisfaction, and capture non-statistical outcomes while developing enhanced methodologies for measuring unique beneficiaries and income changes.</p>
+
+    <div class="info-box">
+        <strong>Project Overview:</strong><br>
+        • <strong>Duration:</strong> 60 working days over 3 months (August-October 2025)<br>
+        • <strong>Fieldwork:</strong> Minimum 40 days in Kakuma-Kalobeyei<br>
+        • <strong>Team Size:</strong> 9 members (7 technical, 2 administrative)<br>
+        • <strong>Key Deliverables:</strong> Inception report, 50-page final report, 6 video stories, beneficiary estimation tools
+    </div>
+
+    <h2>1.1 Project Objectives</h2>
+    <p>The study addresses two primary scopes:</p>
+    
+    <div class="process-flow">
+        <div class="process-step">
+            <div class="step-circle">1</div>
+            <div class="step-title">Scope I</div>
+            <div class="step-desc">Qualitative Impact Studies for Beneficiaries</div>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">2</div>
+            <div class="step-title">Scope II</div>
+            <div class="step-desc">Measurement Approaches for Beneficiary Estimation</div>
+        </div>
+    </div>
+
+    <h2>1.2 Key Success Factors</h2>
+    <p>This SOP is designed around five critical success factors that ensure project delivery meets the highest standards:</p>
+    
+    <div class="checklist">
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Cultural Sensitivity:</strong> All activities must respect local customs, languages (including local dialects), and cultural practices in Kakuma-Kalobeyei refugee and host communities.</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Ethical Standards:</strong> Strict adherence to informed consent protocols, data confidentiality, and participant protection throughout the study.</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Gender Responsiveness:</strong> Ensure minimum 50% female participation in all data collection activities and gender-disaggregated analysis.</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Quality Assurance:</strong> Implement triangulation, peer reviews, and validation workshops to ensure data reliability and accuracy.</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Stakeholder Engagement:</strong> Maintain continuous communication with AECF, IFC, UNHCR, Turkana County Government, and local communities.</div>
+        </div>
+    </div>
+</div>
+
+<!-- Page 2: Project Phases Overview -->
+<div class="page">
+    <h1>2. Project Implementation Framework</h1>
+    
+    <h2>2.1 Three-Phase Implementation Model</h2>
+    <p>The project follows a systematic three-phase approach designed to maximize efficiency and ensure comprehensive data collection and analysis. Each phase builds upon the previous one, creating a robust foundation for actionable insights.</p>
+
+    <div class="flowchart">
+        <div class="flow-row">
+            <div class="flow-box" style="background: #e8f4fd;">
+                <strong>PHASE 1</strong><br>
+                Inception & Preparation<br>
+                <small>(Days 1-15)</small>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box" style="background: #f0f8e8;">
+                <strong>PHASE 2</strong><br>
+                Field Data Collection<br>
+                <small>(Days 16-45)</small>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box" style="background: #fff3cd;">
+                <strong>PHASE 3</strong><br>
+                Analysis & Reporting<br>
+                <small>(Days 46-60)</small>
+            </div>
+        </div>
+        <div class="flow-down">↓</div>
+        <div class="flow-box" style="background: #f8d7da; border-color: #dc3545;">
+            <strong>CONTINUOUS ACTIVITIES</strong><br>
+            Quality Assurance • Stakeholder Communication • Risk Management
+        </div>
+    </div>
+
+    <h2>2.2 Detailed Phase Breakdown</h2>
+
+    <div class="phase-header">PHASE 1: INCEPTION & PREPARATION (Days 1-15)</div>
+    
+    <h3>2.2.1 Literature and Document Review</h3>
+    <p>The inception phase begins with a comprehensive desk review to establish the foundation for all subsequent activities. This critical step involves systematic analysis of existing documentation to understand the current state of KKCF operations and identify gaps in methodology.</p>
+
+    <div class="info-box">
+        <strong>Key Documents to Review:</strong><br>
+        • KKCF Theory of Change and intervention logic<br>
+        • Historical M&E reports and impact assessments<br>
+        • Investee business profiles and performance data<br>
+        • Comparable refugee program studies (UNHCR initiatives)<br>
+        • Regional development reports and policy documents
+    </div>
+
+    <p><strong>Review Process:</strong> The Team Leader and Qualitative Research Specialist will conduct a systematic review using a standardized template that captures key insights, identifies methodology gaps, and highlights areas requiring deeper investigation during fieldwork. This review will inform the development of all data collection tools and sampling strategies.</p>
+
+    <h3>2.2.2 Tool Development and Piloting</h3>
+    <p>Development of culturally appropriate and methodologically sound data collection instruments is crucial for capturing meaningful insights. All tools must be designed to accommodate the multilingual and multicultural context of Kakuma-Kalobeyei.</p>
+
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-title">Semi-Structured KII Guides</div>
+            <p>Designed for 20 key informant interviews with investees, AECF staff, partners, and community leaders. Each guide will be tailored to the specific stakeholder type while maintaining consistency in core questions.</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">FGD Protocols</div>
+            <p>Eight focus group discussion protocols segmented by demographics (gender, age, refugee/host status) to capture diverse perspectives on KKCF impacts and satisfaction levels.</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Outcome Harvesting Templates</div>
+            <p>Innovative tools to capture unexpected outcomes and changes that may not be reflected in traditional M&E frameworks, particularly useful for identifying indirect impacts.</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Beneficiary Estimation Models</div>
+            <p>Hybrid approaches combining business records, surveys, and proxy indicators to address double-counting challenges and improve accuracy of unique beneficiary reach calculations.</p>
+        </div>
+    </div>
+
+    <p><strong>Piloting Process:</strong> All tools will be tested with 2-3 investees representing different sectors to ensure clarity, cultural appropriateness, and effectiveness. Feedback from piloting will be incorporated into final versions before full-scale deployment.</p>
+</div>
+
+<!-- Page 3: Phase 1 Continued & Sampling Strategy -->
+<div class="page">
+    <h3>2.2.3 Sampling Strategy Development</h3>
+    <p>A robust sampling strategy ensures representative coverage across KKCF's diverse portfolio while maintaining feasibility within the 60-day timeframe. The approach combines purposive and snowball sampling methods to capture both breadth and depth of experiences.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sampling Category</th>
+                <th>Target Number</th>
+                <th>Selection Criteria</th>
+                <th>Data Collection Method</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Investee Organizations</td>
+                <td>15-20</td>
+                <td>Sector diversity, performance levels, refugee/host focus</td>
+                <td>Key Informant Interviews</td>
+            </tr>
+            <tr>
+                <td>Direct Beneficiaries</td>
+                <td>50-60</td>
+                <td>Gender balance (50%+ female), age groups, location</td>
+                <td>Focus Group Discussions</td>
+            </tr>
+            <tr>
+                <td>Community Leaders</td>
+                <td>8-10</td>
+                <td>Traditional and appointed leaders, gender balance</td>
+                <td>Key Informant Interviews</td>
+            </tr>
+            <tr>
+                <td>Partner Organizations</td>
+                <td>5-7</td>
+                <td>UNHCR, IFC, County Government representatives</td>
+                <td>Key Informant Interviews</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="warning-box">
+        <strong>Sampling Considerations:</strong><br>
+        • Ensure representation across all six KKCF sectors (health, agribusiness, green energy, waste management, finance, education)<br>
+        • Balance between high-performing and struggling investees to capture diverse experiences<br>
+        • Include both Kakuma camp and Kalobeyei settlement populations<br>
+        • Consider seasonal factors that may affect availability of agricultural beneficiaries
+    </div>
+
+    <h2>2.3 Phase 1 Deliverables</h2>
+    <p>The inception phase culminates in a comprehensive inception report that serves as the roadmap for all subsequent activities. This report must be approved by AECF before proceeding to the field phase.</p>
+
+    <div class="checklist">
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Inception Report Components:</strong> Conceptual framework, detailed methodology, validated data collection tools, sampling framework, team organization structure</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Quality Assurance Plan:</strong> Triangulation strategies, peer review processes, validation workshop formats</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Implementation Timeline:</strong> Detailed daily schedules for field phase, risk mitigation strategies, contingency plans</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Desk Review Findings:</strong> Key insights from literature review, methodology gaps identified, recommendations for enhanced approaches</div>
+        </div>
+    </div>
+
+    <div class="phase-header">PRE-PHASE 2: CLIENT DATA RECEPTION & PROCESSING (Days 14-15)</div>
+
+    <h2>2.3.1 AECF Qualitative Data Reception Protocol</h2>
+    <p>Before commencing field data collection, the team will receive existing qualitative data from AECF. This critical step ensures comprehensive understanding of previous findings and prevents duplication of efforts while identifying gaps that field activities must address.</p>
+
+    <h3>Data Reception and Initial Processing Procedures</h3>
+    <p>A systematic approach to handling client-provided data ensures proper integration with study methodology and prevents data loss or corruption during the transition period.</p>
+
+    <div class="info-box">
+        <strong>Expected Data Types from AECF:</strong><br>
+        • Previous beneficiary interviews and testimonials<br>
+        • Historical M&E reports with qualitative components<br>
+        • Investee assessment reports and case studies<br>
+        • Community feedback records and complaint logs<br>
+        • Partner organization evaluation reports<br>
+        • Photo/video documentation from past activities
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Day 14: Data Reception</div>
+                <p><strong>Immediate Actions:</strong><br>
+                • Secure receipt acknowledgment from AECF with data inventory list<br>
+                • Create backup copies on encrypted cloud storage and local drives<br>
+                • Conduct initial data format assessment (PDF, Word, Excel, audio, video)<br>
+                • Document data sources, collection dates, and methodologies used</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Day 15: Deduplication Process</div>
+                <p><strong>Systematic Deduplication:</strong><br>
+                • Apply deduplication formulas and algorithms to identify overlapping content<br>
+                • Cross-reference beneficiary names, locations, and demographic data<br>
+                • Tag unique vs. duplicate entries using standardized coding system<br>
+                • Create master database with clean, non-duplicate records</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Deduplication Formula and Methodology</h3>
+    <p>Advanced deduplication techniques ensure accurate data processing and prevent skewed analysis results from duplicate entries or overlapping information.</p>
+
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-title">Exact Match Deduplication</div>
+            <p><strong>Formula:</strong> IF(COUNTIFS(Name_Range,Name_Cell,Location_Range,Location_Cell)>1,"DUPLICATE","UNIQUE")<br>
+            <strong>Application:</strong> Identify identical entries across different data sources<br>
+            <strong>Fields Checked:</strong> Full name, location, phone number, organization</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Fuzzy Match Algorithm</div>
+            <p><strong>Method:</strong> Levenshtein distance calculation for similar names<br>
+            <strong>Threshold:</strong> 85% similarity triggers manual review<br>
+            <strong>Use Case:</strong> Account for spelling variations, nickname usage<br>
+            <strong>Tool:</strong> Excel Power Query or Python pandas library</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Demographic Cross-Validation</div>
+            <p><strong>Process:</strong> Compare age, gender, family size combinations<br>
+            <strong>Logic:</strong> Flag entries with identical demographics in same location<br>
+            <strong>Review Trigger:</strong> 3+ matching demographic fields<br>
+            <strong>Resolution:</strong> Manual verification with additional identifiers</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Content Similarity Detection</div>
+            <p><strong>Method:</strong> Text analysis for interview content overlaps<br>
+            <strong>Tool:</strong> NVivo duplicate detection or Python NLTK<br>
+            <strong>Threshold:</strong> 70% content similarity for flagging<br>
+            <strong>Application:</strong> Identify same person interviewed multiple times</p>
+        </div>
+    </div>
+
+    <h3>Data Quality Assessment Framework</h3>
+    <p>Comprehensive quality assessment ensures received data meets standards for integration with new field data and contributes meaningfully to overall analysis.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Quality Dimension</th>
+                <th>Assessment Criteria</th>
+                <th>Acceptance Threshold</th>
+                <th>Action if Below Threshold</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Completeness</td>
+                <td>% of required fields populated</td>
+                <td>80% complete records</td>
+                <td>Flag for supplementary data collection</td>
+            </tr>
+            <tr>
+                <td>Accuracy</td>
+                <td>Internal consistency checks</td>
+                <td>95% consistency rate</td>
+                <td>Cross-verify with alternative sources</td>
+            </tr>
+            <tr>
+                <td>Timeliness</td>
+                <td>Data collection date relevance</td>
+                <td>Within 24 months</td>
+                <td>Weight differently in analysis</td>
+            </tr>
+            <tr>
+                <td>Relevance</td>
+                <td>Alignment with study objectives</td>
+                <td>70% relevant content</td>
+                <td>Extract relevant portions only</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Data Integration and Coding Preparation</h3>
+    <p>Systematic integration of AECF data with planned field data collection ensures seamless analysis and comprehensive coverage of research questions.</p>
+
+    <div class="checklist">
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Standardized Coding Schema:</strong> Develop unified coding framework that accommodates both existing and new data sources</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Gap Analysis Matrix:</strong> Identify information gaps that field data collection must prioritize to complete the picture</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Sampling Adjustment:</strong> Modify field sampling strategy to avoid over-representation of already documented beneficiaries</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Validation Checkpoints:</strong> Plan field activities to verify and triangulate key findings from AECF-provided data</div>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Data Handling Protocols:</strong><br>
+        • All AECF data must be stored on encrypted, password-protected devices<br>
+        • Access limited to core team members with signed confidentiality agreements<br>
+        • No data sharing outside team without explicit AECF written permission<br>
+        • Daily backup procedures with version control for all processing activities<br>
+        • Secure deletion of temporary files and working copies at project completion
+    </div>
+
+    <h3>Pre-Field Phase Deliverable</h3>
+    <p>Upon completion of data reception and processing, the team will produce a supplementary memo to the inception report documenting:</p>
+
+    <div class="info-box">
+        <strong>Data Processing Memo Contents:</strong><br>
+        • Inventory of received data with quality assessment scores<br>
+        • Deduplication results and methodology validation<br>
+        • Gap analysis findings and field collection priority adjustments<br>
+        • Updated sampling strategy reflecting existing data coverage<br>
+        • Integrated coding framework for unified analysis approach<br>
+        • Preliminary insights that inform field data collection focus areas
+    </div>
+
+    <div class="phase-header">PHASE 2: FIELD DATA COLLECTION (Days 16-45)</div>
+
+    <h2>2.4 Field Phase Implementation Strategy</h2>
+    <p>The field phase represents the core of the study, requiring 40+ days of intensive data collection in Kakuma-Kalobeyei. Success depends on careful coordination, cultural sensitivity, and adaptive management to address emerging challenges.</p>
+
+    <h3>2.4.1 Pre-Deployment Preparations</h3>
+    <p>Before beginning fieldwork, the team must complete essential preparations to ensure smooth operations and community acceptance:</p>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Days 14-15: Community Entry</div>
+                <p>Conduct courtesy visits to traditional leaders, county government officials, and UNHCR camp management. Explain study objectives, seek permission, and establish local support networks.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Day 15: Team Briefing</div>
+                <p>Comprehensive briefing session covering cultural protocols, safety procedures, ethical guidelines, data quality standards, and emergency contact procedures.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Day 16: Logistics Setup</div>
+                <p>Establish field office, secure equipment, confirm transportation arrangements, and conduct final equipment checks for recording devices and data storage.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page 4: Field Data Collection Detailed Procedures -->
+<div class="page">
+    <h3>2.4.2 Data Collection Procedures</h3>
+    
+    <h4>Key Informant Interviews (KIIs)</h4>
+    <p>KIIs provide in-depth insights from stakeholders with direct knowledge of KKCF operations and impacts. Each interview requires careful preparation and skilled facilitation to extract maximum value.</p>
+
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-title">Pre-Interview Preparation</div>
+            <p>• Research participant background and organization<br>
+            • Schedule at convenient location and time<br>
+            • Prepare recording equipment and consent forms<br>
+            • Review relevant documents and previous interactions</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">During Interview</div>
+            <p>• Begin with informed consent process<br>
+            • Follow semi-structured guide while allowing flexibility<br>
+            • Probe deeply on unexpected findings<br>
+            • Maintain neutral, non-leading questioning approach</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Post-Interview Actions</div>
+            <p>• Immediately complete interview summary notes<br>
+            • Secure audio files and written notes<br>
+            • Schedule transcription within 24 hours<br>
+            • Conduct initial reflection and identify follow-up needs</p>
+        </div>
+    </div>
+
+    <h4>Focus Group Discussions (FGDs)</h4>
+    <p>FGDs capture collective perspectives and social dynamics around KKCF impacts. Proper group composition and skilled moderation are essential for meaningful insights.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>FGD Type</th>
+                <th>Composition</th>
+                <th>Size</th>
+                <th>Key Focus Areas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Women Beneficiaries</td>
+                <td>Female beneficiaries, mixed ages</td>
+                <td>8-10</td>
+                <td>Safety, empowerment, family impacts</td>
+            </tr>
+            <tr>
+                <td>Male Beneficiaries</td>
+                <td>Male beneficiaries, mixed ages</td>
+                <td>8-10</td>
+                <td>Economic opportunities, skill development</td>
+            </tr>
+            <tr>
+                <td>Youth Mixed</td>
+                <td>Young people (18-25), both genders</td>
+                <td>8-10</td>
+                <td>Education, employment, future aspirations</td>
+            </tr>
+            <tr>
+                <td>Host Community</td>
+                <td>Non-refugee local residents</td>
+                <td>8-10</td>
+                <td>Integration, conflict/cooperation</td>
+            </tr>
+            <tr>
+                <td>Elderly/Vulnerable</td>
+                <td>Older adults, disabled individuals</td>
+                <td>6-8</td>
+                <td>Accessibility, inclusion, support systems</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        <strong>FGD Best Practices:</strong><br>
+        • Use local facilitators fluent in relevant languages<br>
+        • Provide refreshments and transport reimbursement<br>
+        • Choose culturally appropriate venues (gender-segregated when necessary)<br>
+        • Allow 90-120 minutes per session<br>
+        • Use participatory techniques (ranking exercises, mapping, storytelling)
+    </div>
+
+    <h4>Narrative Story Collection</h4>
+    <p>Six compelling narrative stories will illustrate KKCF impacts through personal testimonies. These stories serve dual purposes: documentation of change and communication tools for stakeholders.</p>
+
+    <div class="process-flow">
+        <div class="process-step">
+            <div class="step-circle">1</div>
+            <div class="step-title">Identification</div>
+            <div class="step-desc">Identify compelling cases during KIIs/FGDs</div>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">2</div>
+            <div class="step-title">Consent</div>
+            <div class="step-desc">Obtain explicit consent for story sharing</div>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">3</div>
+            <div class="step-title">Documentation</div>
+            <div class="step-desc">Conduct detailed narrative interviews</div>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">4</div>
+            <div class="step-title">Verification</div>
+            <div class="step-desc">Validate facts and obtain final approval</div>
+        </div>
+    </div>
+
+    <h3>2.4.3 Audio-Visual Documentation</h3>
+    <p>Six short videos (2-3 minutes each) will accompany the narrative stories, providing powerful visual testimony of KKCF impacts. Video production requires specialized skills and strict ethical protocols.</p>
+
+    <div class="warning-box">
+        <strong>Video Production Guidelines:</strong><br>
+        • Obtain separate consent for video recording and distribution<br>
+        • Respect cultural and religious preferences regarding filming<br>
+        • Ensure participants understand how videos will be used<br>
+        • Maintain participant dignity and avoid sensationalism<br>
+        • Include diverse representation across gender, age, and communities
+    </div>
+
+    <h2>2.5 Scope II: Beneficiary Estimation Model Development</h2>
+    <p>Running parallel to qualitative data collection, the team will develop and test innovative approaches to estimate unique beneficiaries and income changes, addressing current methodology limitations.</p>
+
+    <h3>2.5.1 Intervention Mapping Process</h3>
+    <p>Comprehensive mapping of services across all sectors identifies direct and indirect beneficiaries while highlighting data collection constraints and opportunities for improvement.</p>
+</div>
+
+<!-- Page 5: Analysis Phase & Quality Assurance -->
+<div class="page">
+    <div class="phase-header">PHASE 3: ANALYSIS & REPORTING (Days 46-60)</div>
+
+    <h1>3. Data Analysis and Quality Assurance Framework</h1>
+
+    <h2>3.1 Analytical Approach</h2>
+    <p>The analysis phase transforms raw qualitative data into actionable insights through systematic coding, thematic analysis, and triangulation with quantitative data. This process requires both technical expertise and deep understanding of the local context to ensure findings are accurate, meaningful, and actionable.</p>
+
+    <h3>3.1.1 NVivo Coding and Analysis Process</h3>
+    <p>The Data Analyst and Qualitative Research Specialist will use NVivo software for systematic analysis of all qualitative data, following a structured approach that ensures consistency and reliability:</p>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Days 46-48: Data Import and Organization</div>
+                <p>Import all transcripts, field notes, and audio files into NVivo. Create project structure with clear folders for different data types, respondent categories, and sectors. Establish coding framework based on research questions and emerging themes.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Days 49-53: Primary Coding</div>
+                <p>Conduct initial coding using both deductive codes (derived from research framework) and inductive codes (emerging from data). Two team members will independently code 20% of data to ensure inter-rater reliability above 85%.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Days 54-56: Thematic Analysis</div>
+                <p>Group related codes into themes and sub-themes. Use NVivo's query functions to explore patterns across demographics, sectors, and stakeholder types. Generate preliminary findings and identify areas requiring deeper analysis.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Days 57-58: Triangulation and Validation</div>
+                <p>Compare qualitative findings with existing quantitative data. Identify convergences, divergences, and complementary insights. Prepare findings for stakeholder validation workshops.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>3.1.2 Quality Assurance Mechanisms</h3>
+    <p>Multiple quality assurance measures ensure the reliability and validity of findings throughout the analysis process:</p>
+
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-title">Methodological Triangulation</div>
+            <p>Compare findings across different data collection methods (KIIs, FGDs, narratives) to identify consistent patterns and resolve contradictions through additional inquiry when necessary.</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Source Triangulation</div>
+            <p>Cross-validate findings across different stakeholder groups (beneficiaries, investees, partners) to ensure comprehensive perspective and identify potential biases.</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Peer Review Process</div>
+            <p>Team Leader and external advisor review all coding decisions and thematic interpretations. Resolve discrepancies through discussion and return to original data when necessary.</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Member Checking</div>
+            <p>Share preliminary findings with selected participants to verify accuracy of interpretations and gather feedback on conclusions drawn from their contributions.</p>
+        </div>
+    </div>
+
+    <h2>3.2 Stakeholder Validation Workshops</h2>
+    <p>Two validation workshops provide opportunities for stakeholder feedback on preliminary findings and ensure that conclusions accurately reflect community perspectives and experiences.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Workshop</th>
+                <th>Participants</th>
+                <th>Objectives</th>
+                <th>Format</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Internal Validation</td>
+                <td>AECF staff, investees, implementing partners</td>
+                <td>Verify findings accuracy, gather implementation feedback</td>
+                <td>Half-day structured presentation and discussion</td>
+            </tr>
+            <tr>
+                <td>Community Validation</td>
+                <td>Beneficiaries, community leaders, local authorities</td>
+                <td>Confirm community perspectives, identify missing elements</td>
+                <td>Community meeting format with translation services</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        <strong>Validation Workshop Outcomes:</strong><br>
+        • Confirmation of key findings accuracy<br>
+        • Additional insights and context not captured in initial data collection<br>
+        • Recommendations refinement based on stakeholder input<br>
+        • Buy-in for proposed methodology enhancements<br>
+        • Identification of priority areas for future research
+    </div>
+
+    <h2>3.3 Enhanced Methodology Development</h2>
+    <p>Based on study findings, the team will propose enhanced methodologies that address current gaps in KKCF's impact measurement approaches. These recommendations must be practical, cost-effective, and culturally appropriate for ongoing implementation.</p>
+
+    <h3>3.3.1 Hybrid Measurement Models</h3>
+    <p>Development of innovative approaches that combine qualitative insights with quantitative indicators to provide more comprehensive and accurate impact assessment:</p>
+
+    <div class="checklist">
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Beneficiary Counting Solutions:</strong> Develop algorithms and protocols to address double-counting while capturing indirect beneficiaries more accurately</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Income Change Tracking:</strong> Create feasible methods for tracking income changes that account for informal economy dynamics and seasonal variations</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Outcome Harvesting Integration:</strong> Embed outcome harvesting techniques into regular M&E processes to capture unexpected impacts and changes</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Digital Data Collection Tools:</strong> Recommend mobile data collection platforms and digital tools that can improve data quality and reduce collection costs</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Page 6: Team Roles & Risk Management -->
+<div class="page">
+    <h2>4.1 Technical Team Structure</h2>
+    <p>The technical team consists of seven specialists, each bringing unique expertise while maintaining collaborative working relationships. Role clarity prevents overlap while ensuring comprehensive coverage of all study requirements.</p>
+
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-title">Team Leader (20 days)</div>
+            <p><strong>Primary Responsibilities:</strong><br>
+            • Overall project oversight and quality assurance<br>
+            • Stakeholder relationship management<br>
+            • Lead KIIs with senior stakeholders<br>
+            • Final report writing and validation<br>
+            <strong>Key Qualifications:</strong> Master's in Research/Policy, 12+ years experience</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Qualitative Research Specialist (18 days)</div>
+            <p><strong>Primary Responsibilities:</strong><br>
+            • Design and pilot all data collection tools<br>
+            • Lead FGDs and complex KIIs<br>
+            • Oversee NVivo analysis and thematic coding<br>
+            • Methodology enhancement recommendations<br>
+            <strong>Key Qualifications:</strong> Bachelor's Psychology/Communication, NVivo expert</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Beneficiary Estimation Expert (5 days)</div>
+            <p><strong>Primary Responsibilities:</strong><br>
+            • Develop hybrid measurement models<br>
+            • Create Excel templates and tools<br>
+            • Test approaches with investees<br>
+            • Design visualization dashboards<br>
+            <strong>Key Qualifications:</strong> Master's Economics, 10+ years estimation experience</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Field Coordinator/Local Enumerator (9 days)</div>
+            <p><strong>Primary Responsibilities:</strong><br>
+            • Manage daily fieldwork logistics<br>
+            • Coordinate with local communities<br>
+            • Provide translation and cultural guidance<br>
+            • Support all data collection activities<br>
+            <strong>Key Qualifications:</strong> 5+ years Kakuma experience, local language fluency</p>
+        </div>
+    </div>
+
+    <h2>4.2 Specialized Support Team</h2>
+
+    <div class="role-grid">
+        <div class="role-card">
+            <div class="role-title">Videographer/Storytelling Expert (5 days)</div>
+            <p><strong>Deliverables:</strong> 6 professionally produced videos with ethical consent protocols<br>
+            <strong>Equipment:</strong> Professional camera, audio equipment, editing software<br>
+            <strong>Standards:</strong> 2-3 minutes per video, culturally sensitive content</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Data Analyst/NVivo Coder (5 days)</div>
+            <p><strong>Deliverables:</strong> Complete NVivo database with coded transcripts<br>
+            <strong>Quality Standards:</strong> 85%+ inter-rater reliability, systematic coding framework<br>
+            <strong>Analysis Support:</strong> Statistical queries, pattern identification, visualization</p>
+        </div>
+        <div class="role-card">
+            <div class="role-title">Editor/Report Designer (5 days)</div>
+            <p><strong>Deliverables:</strong> Professional report formatting, infographic design<br>
+            <strong>Standards:</strong> AECF branding compliance, accessibility standards<br>
+            <strong>Timeline:</strong> Initial draft review, final formatting, print-ready versions</p>
+        </div>
+    </div>
+
+    <h2>4.3 Coordination and Communication Protocols</h2>
+    <p>Effective coordination ensures seamless information flow and prevents duplication of efforts while maintaining high quality standards throughout implementation.</p>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Daily Coordination (Field Phase)</div>
+                <p>Morning briefings (15 minutes) to review daily schedules, address challenges, and ensure quality standards. Evening debriefings (30 minutes) to discuss findings and plan next day activities.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Weekly Progress Reports</div>
+                <p>Comprehensive weekly reports to AECF covering progress against milestones, challenges encountered, preliminary insights, and upcoming activities requiring client input or support.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Milestone Reviews</div>
+                <p>Formal review sessions at end of each phase with AECF representatives to approve deliverables and authorize progression to next phase. Include quality assessment and stakeholder feedback integration.</p>
+            </div>
+        </div>
+    </div>
+
+    <h1>5. Risk Management and Contingency Planning</h1>
+    <p>Proactive risk identification and mitigation strategies ensure project delivery despite potential challenges common in refugee contexts and remote field locations.</p>
+
+    <h2>5.1 Risk Assessment Matrix</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Risk Category</th>
+                <th>Specific Risk</th>
+                <th>Probability</th>
+                <th>Impact</th>
+                <th>Mitigation Strategy</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Security</td>
+                <td>Restricted access to certain areas</td>
+                <td>Medium</td>
+                <td>High</td>
+                <td>Alternative locations, remote interviews, local partner support</td>
+            </tr>
+            <tr>
+                <td>Weather</td>
+                <td>Seasonal rains affecting transportation</td>
+                <td>High</td>
+                <td>Medium</td>
+                <td>Flexible scheduling, covered venues, alternative transport</td>
+            </tr>
+            <tr>
+                <td>Cultural</td>
+                <td>Community resistance or misunderstanding</td>
+                <td>Low</td>
+                <td>High</td>
+                <td>Extensive community entry, local facilitators, transparency</td>
+            </tr>
+            <tr>
+                <td>Technical</td>
+                <td>Equipment failure or data loss</td>
+                <td>Medium</td>
+                <td>High</td>
+                <td>Backup equipment, cloud storage, daily data backup</td>
+            </tr>
+            <tr>
+                <td>Personnel</td>
+                <td>Team member illness or unavailability</td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Cross-training, backup personnel, flexible role assignments</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5.2 Contingency Plans</h2>
+
+    <div class="info-box">
+        <strong>Data Collection Alternatives:</strong><br>
+        • Remote interviews via phone/video for inaccessible participants<br>
+        • Extended field period if weather delays occur<br>
+        • Alternative sampling if certain groups become unavailable<br>
+        • Modified FGD formats for social distancing requirements
+    </div>
+
+</div>
+
+<!-- Page 7: Project Dashboard & Monitoring Framework -->
+<div class="page">
+    <h1>6. Project Monitoring Dashboard</h1>
+    <p>This comprehensive dashboard provides real-time visibility into project progress, quality indicators, and deliverable status throughout the 60-day implementation period. Regular monitoring enables proactive management and ensures timely delivery of all objectives.</p>
+
+    <div class="dashboard">
+        <div class="dashboard-card">
+            <div class="dashboard-header">📊 Overall Progress Tracking</div>
+            <div class="metric">
+                <span>Days Completed</span>
+                <span class="metric-value">0 / 60</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div class="metric">
+                <span>Phase 1 Progress</span>
+                <span class="metric-value">Not Started</span>
+            </div>
+            <div class="metric">
+                <span>Field Days Completed</span>
+                <span class="metric-value">0 / 40</span>
+            </div>
+            <div class="metric">
+                <span>Budget Utilization</span>
+                <span class="metric-value">0%</span>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-header">🎯 Data Collection Status</div>
+            <div class="metric">
+                <span>Key Informant Interviews</span>
+                <span class="metric-value">0 / 20</span>
+            </div>
+            <div class="metric">
+                <span>Focus Group Discussions</span>
+                <span class="metric-value">0 / 8</span>
+            </div>
+            <div class="metric">
+                <span>Narrative Stories</span>
+                <span class="metric-value">0 / 6</span>
+            </div>
+            <div class="metric">
+                <span>Video Productions</span>
+                <span class="metric-value">0 / 6</span>
+            </div>
+            <div class="metric">
+                <span>Beneficiaries Reached</span>
+                <span class="metric-value">0 / 60</span>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-header">👥 Stakeholder Engagement</div>
+            <div class="metric">
+                <span>AECF Staff Interviews</span>
+                <span class="metric-value">0 / 3</span>
+            </div>
+            <div class="metric">
+                <span>Investee Organizations</span>
+                <span class="metric-value">0 / 18</span>
+            </div>
+            <div class="metric">
+                <span>Partner Organizations</span>
+                <span class="metric-value">0 / 6</span>
+            </div>
+            <div class="metric">
+                <span>Community Leaders</span>
+                <span class="metric-value">0 / 8</span>
+            </div>
+            <div class="metric">
+                <span>Validation Workshops</span>
+                <span class="metric-value">0 / 2</span>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-header">📈 Quality Assurance Metrics</div>
+            <div class="metric">
+                <span>Female Participation Rate</span>
+                <span class="metric-value">Target: 50%+</span>
+            </div>
+            <div class="metric">
+                <span>Inter-rater Reliability</span>
+                <span class="metric-value">Target: 85%+</span>
+            </div>
+            <div class="metric">
+                <span>Transcription Accuracy</span>
+                <span class="metric-value">Target: 95%+</span>
+            </div>
+            <div class="metric">
+                <span>Data Triangulation Points</span>
+                <span class="metric-value">0 / 15</span>
+            </div>
+            <div class="metric">
+                <span>Stakeholder Satisfaction</span>
+                <span class="metric-value">Target: 90%+</span>
+            </div>
+        </div>
+    </div>
+
+    <h2>6.1 Sector Coverage Matrix</h2>
+    <p>Ensuring comprehensive representation across all KKCF sectors is critical for capturing the full scope of program impacts and beneficiary experiences.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sector</th>
+                <th>Investees Targeted</th>
+                <th>KIIs Completed</th>
+                <th>FGD Participants</th>
+                <th>Video Stories</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Health</td>
+                <td>3</td>
+                <td>0 / 3</td>
+                <td>0 / 10</td>
+                <td>0 / 1</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>Agribusiness</td>
+                <td>4</td>
+                <td>0 / 4</td>
+                <td>0 / 12</td>
+                <td>0 / 2</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>Green Energy</td>
+                <td>3</td>
+                <td>0 / 3</td>
+                <td>0 / 8</td>
+                <td>0 / 1</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>Waste Management</td>
+                <td>2</td>
+                <td>0 / 2</td>
+                <td>0 / 6</td>
+                <td>0 / 1</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>Finance</td>
+                <td>3</td>
+                <td>0 / 3</td>
+                <td>0 / 10</td>
+                <td>0 / 1</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>Education</td>
+                <td>3</td>
+                <td>0 / 3</td>
+                <td>0 / 8</td>
+                <td>0 / 1</td>
+                <td>Pending</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6.2 Deliverable Tracking System</h2>
+
+    <div class="timeline" style="max-height: 300px; overflow-y: auto;">
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Week 1 - Aug 15, 2025</div>
+                <p><strong>Inception Report</strong><br>
+                Status: Pending | Responsible: Team Leader | Quality Check: External Review</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Week 7 - Sep 2025</div>
+                <p><strong>Fieldwork Completion</strong><br>
+                Status: Pending | Responsible: All Team | Quality Check: Data Validation</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Week 10 - Oct 2025</div>
+                <p><strong>Draft Analysis Report</strong><br>
+                Status: Pending | Responsible: Research Specialist | Quality Check: Peer Review</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">Week 12 - Oct 2025</div>
+                <p><strong>Final Report & Tools</strong><br>
+                Status: Pending | Responsible: Team Leader | Quality Check: Client Approval</p>
+            </div>
+        </div>
+    </div>
+
+    <h2>6.3 Weekly Reporting Template</h2>
+    <p>Standardized weekly reports ensure consistent communication with AECF and enable proactive issue resolution throughout implementation.</p>
+
+    <div class="checklist">
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Progress Summary:</strong> Activities completed, milestones achieved, delays encountered</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Data Collection Update:</strong> Numbers completed vs. targets, quality observations, stakeholder feedback</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Challenges and Solutions:</strong> Issues encountered, mitigation measures implemented, support needed</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Preliminary Insights:</strong> Emerging themes, unexpected findings, validation of assumptions</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Next Week Plan:</strong> Specific activities, resource requirements, critical decisions needed</div>
+        </div>
+        <div class="checklist-item">
+            <div class="checkbox"></div>
+            <div><strong>Budget Status:</strong> Expenditure to date, projected costs, any budget variations</div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <strong>Success Criteria for Project Completion:</strong><br>
+         All 20 KIIs and 8 FGDs completed with quality standards met<br>
+         Minimum 50% female participation achieved across all activities<br>
+         Six compelling narrative stories and videos produced ethically<br>
+         Stakeholder validation workshops conducted with positive feedback<br>
+         Enhanced methodology tools tested and documented<br>
+         Final report delivered on time with actionable recommendations<br>
+         Client satisfaction rating of 90% or above achieved
+    </div>
+
+</body>
+</html>

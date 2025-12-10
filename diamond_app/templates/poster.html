@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Poster - Data Governance</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #2c3e50;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .poster {
+            width: 1100px;
+            height: 850px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 18px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 1.6em;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        
+        .header h2 {
+            font-size: 0.9em;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+        
+        .author-info {
+            font-size: 0.75em;
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            padding: 18px;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 14px;
+            border-radius: 6px;
+            border-top: 3px solid #2a5298;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .section h3 {
+            color: #1e3c72;
+            font-size: 1em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 5px;
+        }
+        
+        .section p {
+            line-height: 1.4;
+            color: #333;
+            font-size: 0.8em;
+            margin-bottom: 8px;
+        }
+        
+        .metric-cards {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .metric-card {
+            flex: 1;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-top: 3px solid #667eea;
+        }
+        
+        .metric-card h4 {
+            color: #1e3c72;
+            font-size: 0.8em;
+            margin-bottom: 6px;
+        }
+        
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .metric-card p {
+            font-size: 0.7em;
+            margin-top: 4px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 150px;
+            margin-top: 10px;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            flex: 1;
+            max-height: 150px;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .skill-item {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #764ba2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        
+        .skill-item strong {
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85em;
+        }
+        
+        .skill-item span {
+            font-size: 0.75em;
+            line-height: 1.4;
+        }
+        
+        .data-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .source-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.7em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 3px solid #667eea;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+        
+        .highlight-box ul {
+            margin-left: 15px;
+            margin-top: 6px;
+        }
+        
+        .highlight-box li {
+            font-size: 0.75em;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+        
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 10px 30px;
+            text-align: center;
+            font-size: 0.7em;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <div class="header">
+            <h1>From Securing Finance to Securing Development</h1>
+            <h2>Applying Data Integrity Expertise to Advance the World Bank's Mission</h2>
+            <div class="author-info">
+                <strong>Cosmas Ochieng Kungu</strong> | Data Analyst | Financial Crime Specialist
+            </div>
+        </div>
+        
+        <!-- Content Grid -->
+        <div class="content">
+            <!-- Column 1: Introduction & Methods -->
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <section class="section">
+                    <h3>Introduction</h3>
+                    <p><strong>The Challenge:</strong> The World Bank's poverty-ending mission is increasingly data-dependent, requiring robust data governance, security, and privacy across global partnerships. <strong>Cube Policy Development:</strong> 75% completion.</p>
+                    
+                    <div class="metric-cards">
+                        <div class="metric-card">
+                            <h4>Data Accuracy</h4>
+                            <div class="metric-value">↑15%</div>
+                            <p>Target improvement</p>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Security</h4>
+                            <div class="metric-value">↓40%</div>
+                            <p>Breach reduction</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h3>Methods</h3>
+                    <p><strong>Data-Driven Approach:</strong> Leveraging multiple sources for actionable insights.</p>
+                    
+                    <div class="data-sources">
+                        <div class="source-badge">📊 Project Data</div>
+                        <div class="source-badge">📋 Compliance</div>
+                        <div class="source-badge">🔒 Security</div>
+                        <div class="source-badge">🤝 Partners</div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="methodsChart"></canvas>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Column 2: Results & Analysis -->
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <section class="section">
+                    <h3>Results: Value Proposition</h3>
+                    <p><strong>8 Years</strong> of proven experience in financial crime analysis and data integrity.</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h3>Analysis</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <strong>🔍 Analytical</strong>
+                            <span>8 years examining complex data & identifying anomalies</span>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <strong>✓ Quality</strong>
+                            <span>Ensuring accuracy & validation of deliverables</span>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <strong>📈 Quantitative</strong>
+                            <span>B.Com + Data Science training for metrics development</span>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <strong>⚖️ Regulatory</strong>
+                            <span>Process control for AB food ltd, AML/FCC compliance</span>
+                            <span>Regulatory experience on POTA and POCAMLA.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Column 3: Discussion & Conclusion -->
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <section class="section">
+                    <h3>Discussion</h3>
+                    <p><strong>Projected Impact:</strong> Data-driven improvements over time.</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <strong style="font-size: 0.85em; color: #1e3c72;">Key Contributions:</strong>
+                        <ul>
+                            <li>Secure sensitive project data integrity</li>
+                            <li>Improve project accuracy metrics</li>
+                            <li>Develop governance frameworks</li>
+                            <li>Build stakeholder trust</li>
+                            <li>Developed ESOPs guiding the country's committee ML and TF</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h3>Conclusion</h3>
+                    <p><strong>Commitment to Growth:</strong> Continuously developing expertise for multilateral development banking challenges.</p>
+                    
+                    <div class="highlight-box">
+                        <strong style="font-size: 0.85em; color: #1e3c72;">Development Goals:</strong>
+                        <ul>
+                            <li><strong>MDB Experience:</strong> Learning World Bank operational nuances</li>
+                            <li><strong>Leadership:</strong> Board-level engagement skills</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="font-size: 0.72em; font-style: italic; margin-top: 8px; text-align: center;">Inspired by Virginia Ziulu, dedicated to impact within the World Bank.</p>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            Contact: [Cosmas Kungu] [cosmas.kungu@strathmore.edu] | [191336] | 
+        </div>
+    </div>
+    
+    <script>
+        // Methods Chart
+        const methodsCtx = document.getElementById('methodsChart').getContext('2d');
+        new Chart(methodsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Project Data', 'Compliance', 'Security', 'Partners'],
+                datasets: [{
+                    data: [35, 25, 25, 15],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(30, 60, 114, 0.8)',
+                        'rgba(42, 82, 152, 0.8)'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 8, font: { size: 9 } }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Data Source Distribution',
+                        font: { size: 11, weight: 'bold' }
+                    }
+                }
+            }
+        });
+        
+        // Skills Chart
+        const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+        new Chart(skillsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Analytical', 'Quality', 'Quant', 'Regulatory'],
+                datasets: [{
+                    label: 'Years',
+                    data: [8, 8, 6, 4],
+                    backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10,
+                        ticks: { font: { size: 9 } }
+                    },
+                    x: { ticks: { font: { size: 9 } } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Experience (Years)',
+                        font: { size: 11, weight: 'bold' }
+                    }
+                }
+            }
+        });
+        
+        // Impact Chart
+        const impactCtx = document.getElementById('impactChart').getContext('2d');
+        new Chart(impactCtx, {
+            type: 'line',
+            data: {
+                labels: ['Base', 'Q1', 'Q2', 'Q3', 'Q4', 'Y1'],
+                datasets: [
+                    {
+                        label: 'Accuracy %',
+                        data: [75, 78, 82, 85, 88, 90],
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Incidents',
+                        data: [20, 18, 15, 13, 11, 10],
+                        borderColor: 'rgba(118, 75, 162, 1)',
+                        backgroundColor: 'rgba(118, 75, 162, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { font: { size: 9 } }
+                    },
+                    x: { ticks: { font: { size: 8 } } }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 6, font: { size: 8 } }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Projected Impact',
+                        font: { size: 11, weight: 'bold' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
